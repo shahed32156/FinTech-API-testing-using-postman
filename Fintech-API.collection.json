@@ -1,0 +1,397 @@
+{
+	"info": {
+		"_postman_id": "9e05efe5-d194-49e4-a87d-29f5fc0279b2",
+		"name": "Fintech-API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29211991"
+	},
+	"item": [
+		{
+			"name": "Get balance of a user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for GET the balance\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/users/:id/balance",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users",
+						":id",
+						"balance"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{$randomUUID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create a new user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for Create new user)\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(201);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Shahed\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/users",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Deposit money to a user account",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for deposit money\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"amount\": 500\r\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/users/:id/deposit",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users",
+						":id",
+						"deposit"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{$randomUUID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Withdraw money from a user account",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for withdraw money\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"amount\": 2000\r\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/users/:id/withdraw",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users",
+						":id",
+						"withdraw"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{$randomUUID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Transfer money from one user to another",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for transfer money\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"fromUserId\": \"b3b8db18-2003-4979-846b-7950315b70a3\",\r\n  \"toUserId\": \"a1a81e33-a0a9-44f0-9be5-7aea244f756e\",\r\n  \"amount\": 0\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/transfer",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"transfer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View transaction history of a user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validate the status code for view transaction history\", () => {\r",
+							"\r",
+							"pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Content-Type for data retrieval\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Accept header for data retrieval\", () => {\r",
+							"    pm.expect(pm.request.headers.get('Accept')).to.include(\"*/*\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"fromUserId\": \"b3b8db18-2003-4979-846b-7950315b70a3\",\r\n  \"toUserId\": \"a1a81e33-a0a9-44f0-9be5-7aea244f756e\",\r\n  \"amount\": 0\r\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/users/:id/transactions",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"users",
+						":id",
+						"transactions"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{$randomUUID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

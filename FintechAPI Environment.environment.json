@@ -1,0 +1,15 @@
+{
+	"id": "bfec87c5-da9a-4bb3-8510-926709479a4d",
+	"name": "FintechAPI Environment",
+	"values": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-10-06T11:29:27.724Z",
+	"_postman_exported_using": "Postman/11.62.0"
+}
